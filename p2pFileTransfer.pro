@@ -14,11 +14,13 @@ TEMPLATE = app
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
-    udpdiscovery.cpp
+    udpdiscovery.cpp \
+    filetransfer.cpp
 
 HEADERS += \
     mainwindow.h \
-    udpdiscovery.h
+    udpdiscovery.h \
+    filetransfer.h
 
 # FORMS are not used; UI is built programmatically
 

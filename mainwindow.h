@@ -7,8 +7,10 @@
 #include <QLabel>
 #include <QProgressBar>
 #include <QTimer>
+#include <QHostAddress>
 
 class UdpDiscovery;
+class FileTransfer;
 
 class MainWindow : public QMainWindow
 {
@@ -22,9 +24,11 @@ private slots:
     void onConnectClicked();
     void onSelectClicked();
     void onRefreshClicked();
-
+    void onSendClicked();
+    void switchToConnectedStatus(quint16 port,QHostAddress ip);
 private:
     void setupUI();
+
 
     QListWidget *m_deviceList;
     QPushButton *m_refreshBtn;
@@ -39,7 +43,11 @@ private:
 
     UdpDiscovery *m_discovery;
     QTimer       *m_discoveryTimer;
+    FileTransfer *m_fileTransfer;
     bool          m_collecting;
     bool          m_connected;
+
+    quint16     peerPort;
+    QHostAddress peerIp;
 };
 #endif // MAINWINDOW_H

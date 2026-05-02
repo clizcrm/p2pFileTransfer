@@ -13,6 +13,8 @@ add_executable(p2pFileTransfer
     mainwindow.h
     udpdiscovery.cpp
     udpdiscovery.h
+    filetransfer.cpp
+    filetransfer.h
 )
 
 target_link_libraries(p2pFileTransfer PRIVATE Qt6::Widgets Qt6::Network)
