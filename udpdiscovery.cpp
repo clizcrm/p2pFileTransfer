@@ -31,8 +31,9 @@ void UdpDiscovery::sendDiscoveryBroadcast()
 {
     QByteArray payload = DIS_REQ_PREFIX + m_hostname.toUtf8();
     m_socket->writeDatagram(payload, QHostAddress::Broadcast, m_port);
-    // Send to loopback so local instances (or self) can discover each other
+#ifdef Q_OS_LINUX
     m_socket->writeDatagram(payload, QHostAddress::LocalHost, m_port);
+#endif
 }
 
 void UdpDiscovery::sendConnectReq(const QString &ip, quint16 tcpPort)
